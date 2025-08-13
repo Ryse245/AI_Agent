@@ -26,7 +26,7 @@ def run_python_file(working_directory, file_path, args=[]):
         completed_process = subprocess.run(command, timeout=30, capture_output=True)
         if completed_process == None:
             return "No output produced"
-        output = f"STDOUT:\n{completed_process.stdout.decode()}\nSTDERR:\n{completed_process.stderr.decode()}\n"
+        output = f"STDOUT: {completed_process.stdout.decode()}, STDERR: {completed_process.stderr.decode()}"
         if completed_process.returncode != 0:
             output += f"Process exited with code {completed_process.returncode}\n"
         return output
